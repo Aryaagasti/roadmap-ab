@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Backend to Full-Stack Engineer Roadmap</title>
+    <style>
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+      }
+
+      body {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+          background: linear-gradient(to bottom right, #312e81, #581c87, #831843);
+          min-height: 100vh;
+          color: white;
+          padding: 1rem;
+      }
+
+      .container {
+          max-width: 1200px;
+          margin: 0 auto;
+      }
+
+      .header {
+          text-center;
+          margin-bottom: 2rem;
+          padding-top: 2rem;
+      }
+
+      .header h1 {
+          font-size: 2.5rem;
+          font-weight: bold;
+          margin-bottom: 1rem;
+          background: linear-gradient(to right, #22d3ee, #ec4899);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+      }
+
+      .header p {
+          font-size: 1.25rem;
+          color: #d1d5db;
+          margin-bottom: 0.5rem;
+      }
+
+      .header .subtitle {
+          font-size: 1.125rem;
+          color: #22d3ee;
+      }
+
+      .download-btn {
+          margin-top: 1rem;
+          background: linear-gradient(to right, #10b981, #059669);
+          padding: 0.75rem 1.5rem;
+          border-radius: 0.5rem;
+          border: none;
+          color: white;
+          font-weight: 600;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          transition: transform 0.2s;
+      }
+
+      .download-btn:hover {
+          transform: scale(1.05);
+      }
+
+      .month-selector {
+          display: flex;
+          gap: 1rem;
+          margin-bottom: 2rem;
+          flex-wrap: wrap;
+          justify-content: center;
+      }
+
+      .month-btn {
+          padding: 0.75rem 1.5rem;
+          border-radius: 0.5rem;
+          border: none;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.2s;
+          background: rgba(255, 255, 255, 0.1);
+          color: white;
+      }
+
+      .month-btn:hover {
+          background: rgba(255, 255, 255, 0.2);
+      }
+
+      .month-btn.active {
+          background: linear-gradient(to right, #06b6d4, #2563eb);
+          transform: scale(1.05);
+      }
+
+      .month-progress {
+          font-size: 0.875rem;
+          margin-top: 0.25rem;
+      }
+
+      .content-box {
+          background: rgba(255, 255, 255, 0.1);
+          backdrop-filter: blur(10px);
+          border-radius: 0.75rem;
+          padding: 1.5rem;
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+
+      .content-title {
+          font-size: 1.875rem;
+          font-weight: bold;
+          margin-bottom: 1.5rem;
+          color: #22d3ee;
+      }
+
+      .week-section {
+          margin-bottom: 2rem;
+      }
+
+      .week-title {
+          font-size: 1.5rem;
+          font-weight: bold;
+          margin-bottom: 1rem;
+          color: #ec4899;
+      }
+
+      .topic-card {
+          background: rgba(255, 255, 255, 0.05);
+          border-radius: 0.5rem;
+          padding: 1.25rem;
+          margin-bottom: 1rem;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .topic-header {
+          display: flex;
+          gap: 0.75rem;
+          margin-bottom: 0.75rem;
+      }
+
+      .check-btn {
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 0;
+          margin-top: 0.25rem;
+          transition: transform 0.2s;
+      }
+
+      .check-btn:hover {
+          transform: scale(1.1);
+      }
+
+      .check-icon {
+          width: 24px;
+          height: 24px;
+          fill: none;
+          stroke-width: 2;
+      }
+
+      .check-icon.completed {
+          stroke: #4ade80;
+      }
+
+      .check-icon.incomplete {
+          stroke: #9ca3af;
+      }
+
+      .topic-content {
+          flex: 1;
+      }
+
+      .topic-name {
+          font-size: 1.25rem;
+          font-weight: bold;
+          margin-bottom: 0.5rem;
+      }
+
+      .subtopics-label {
+          font-size: 0.875rem;
+          color: #9ca3af;
+          margin-bottom: 0.5rem;
+      }
+
+      .subtopics-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 0.5rem;
+          margin-bottom: 0.75rem;
+      }
+
+      .subtopic-item {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-size: 0.875rem;
+          color: #d1d5db;
+      }
+
+      .project-box {
+          background: linear-gradient(to right, rgba(168, 85, 247, 0.2), rgba(236, 72, 153, 0.2));
+          border-radius: 0.5rem;
+          padding: 0.75rem;
+          margin-bottom: 0.75rem;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-weight: 600;
+          color: #fde047;
+      }
+
+      .resources-section {
+          margin-top: 0.75rem;
+      }
+
+      .resource-group {
+          margin-bottom: 0.75rem;
+      }
+
+      .resource-label {
+          font-size: 0.875rem;
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+      }
+
+      .resource-label.english {
+          color: #4ade80;
+      }
+
+      .resource-label.hindi {
+          color: #fb923c;
+      }
+
+      .resource-link {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-size: 0.875rem;
+          color: #67e8f9;
+          text-decoration: none;
+          margin-bottom: 0.25rem;
+          transition: color 0.2s;
+      }
+
+      .resource-link:hover {
+          color: #cffafe;
+      }
+
+      .resource-search {
+          font-size: 0.875rem;
+          color: #fdba74;
+          margin-bottom: 0.25rem;
+      }
+
+      .platforms-box, .tips-box {
+          margin-top: 2rem;
+          border-radius: 0.75rem;
+          padding: 1.5rem;
+      }
+
+      .platforms-box {
+          background: linear-gradient(to right, rgba(59, 130, 246, 0.2), rgba(168, 85, 247, 0.2));
+      }
+
+      .tips-box {
+          background: linear-gradient(to right, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.2));
+      }
+
+      .section-title {
+          font-size: 1.5rem;
+          font-weight: bold;
+          margin-bottom: 1rem;
+          text-align: center;
+      }
+
+      .grid-2 {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 1rem;
+      }
+
+      .info-card {
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 0.5rem;
+          padding: 1rem;
+      }
+
+      .info-card h4 {
+          font-weight: bold;
+          margin-bottom: 0.5rem;
+      }
+
+      .info-card ul {
+          list-style: none;
+          font-size: 0.875rem;
+      }
+
+      .info-card ul li {
+          margin-bottom: 0.25rem;
+      }
+
+      .footer {
+          text-align: center;
+          margin-top: 2rem;
+          padding-bottom: 2rem;
+          color: #9ca3af;
+          font-size: 0.875rem;
+      }
+
+      .footer p {
+          margin-bottom: 0.5rem;
+      }
+
+      @media (max-width: 768px) {
+          .header h1 {
+              font-size: 1.75rem;
+          }
+
+          .subtopics-grid {
+              grid-template-columns: 1fr;
+          }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🚀 Advanced Backend to Full-Stack Engineer</h1>
+        <p>December 2025 - March 2026 | Target: 6-15 LPA</p>
+        <p class="subtitle">
+          Node.js → Redis → Kafka → Docker → AWS → Data Engineering
+        </p>
+        <button class="download-btn" onclick="downloadPDF()">
+          <span>⬇</span> Download Roadmap PDF
+        </button>
+      </div>
+
+      <div class="month-selector" id="monthSelector"></div>
+
+      <div class="content-box">
+        <h2 class="content-title" id="contentTitle"></h2>
+        <div id="contentArea"></div>
+      </div>
+
+      <div class="platforms-box">
+        <h3 class="section-title">🎯 Top Learning Platforms</h3>
+        <div class="grid-2">
+          <div class="info-card">
+            <h4 style="color: #22d3ee">Free Resources</h4>
+            <ul>
+              <li>• freeCodeCamp (YouTube)</li>
+              <li>• The Odin Project</li>
+              <li>• MDN Web Docs</li>
+              <li>• AWS Free Tier</li>
+              <li>• Google Cloud Free Tier</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4 style="color: #ec4899">Hindi YouTube Channels</h4>
+            <ul>
+              <li>• CodeWithHarry</li>
+              <li>• Thapa Technical</li>
+              <li>• Apna College</li>
+              <li>• Tech Gun</li>
+              <li>• Knowledge Shelf</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tips-box">
+        <h3 class="section-title">💡 Success Tips for 6-15 LPA</h3>
+        <div class="grid-2">
+          <div>
+            <p style="font-weight: 600; color: #4ade80; margin-bottom: 0.5rem">
+              ✅ Must Do:
+            </p>
+            <ul style="list-style: none; font-size: 0.875rem">
+              <li>• Build 3-4 production-ready projects</li>
+              <li>• Deploy ALL projects (GitHub + Live)</li>
+              <li>• Write clean, documented code</li>
+              <li>• Practice system design basics</li>
+              <li>• Contribute to open source</li>
+            </ul>
+          </div>
+          <div>
+            <p style="font-weight: 600; color: #ec4899; margin-bottom: 0.5rem">
+              🎯 Portfolio Must-Haves:
+            </p>
+            <ul style="list-style: none; font-size: 0.875rem">
+              <li>• Microservices project with Kafka</li>
+              <li>• Dockerized app with CI/CD</li>
+              <li>• Cloud-deployed app (AWS/GCP)</li>
+              <li>• Real-time app with Redis/WebSockets</li>
+              <li>• Data pipeline project</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>
+          Track your progress by clicking the circles. Stay consistent and build
+          every day! 💪
+        </p>
+        <p>Remember: Projects > Certificates. Build, Deploy, Share! 🚀</p>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.min.js"></script>
+    <script>
+      const roadmap = {
+        month1: {
+          title: "Month 1: Advanced Backend (December 2025)",
+          weeks: [
+            {
+              week: "Week 1-2: Security & Performance",
+              topics: [
+                {
+                  name: "Rate Limiting & Throttling",
+                  subtopics: [
+                    "Token Bucket Algorithm",
+                    "Sliding Window Rate Limiting",
+                    "Distributed Rate Limiting with Redis",
+                    "express-rate-limit implementation",
+                  ],
+                  project: "API Gateway with Multi-tier Rate Limiting",
+                  resources: {
+                    english: [
+                      {
+                        name: "Rate Limiting Strategies",
+                        url: "https://www.youtube.com/watch?v=FU4WlwfS3G0",
+                        type: "video",
+                      },
+                      {
+                        name: "Redis Rate Limiting",
+                        url: "https://redis.io/docs/manual/patterns/rate-limiter/",
+                        type: "doc",
+                      },
+                    ],
+                    hindi: [
+                      {
+                        name: "Rate Limiting Hindi Tutorial",
+                        search: "rate limiting nodejs redis hindi",
+                      },
+                      {
+                        name: "API Security Hindi",
+                        search: "api security nodejs hindi",
+                      },
+                    ],
+                  },
+                },
+                {
+                  name: "Advanced Security",
+                  subtopics: [
+                    "Helmet.js for HTTP headers",
+                    "CORS configuration (advanced)",
+                    "SQL Injection prevention",
+                    "XSS & CSRF protection",
+                    "API Key management",
+                    "OAuth 2.0 & OpenID Connect",
+                  ],
+                  project: "Secure Multi-tenant SaaS API",
+                  resources: {
+                    english: [
+                      {
+                        name: "OWASP API Security",
+                        url: "https://owasp.org/www-project-api-security/",
+                        type: "doc",
+                      },
+                      {
+                        name: "OAuth 2.0 Simplified",
+                        url: "https://www.oauth.com/",
+                        type: "doc",
+                      },
+                    ],
+                    hindi: [
+                      {
+                        name: "API Security Hindi",
+                        search: "nodejs api security best practices hindi",
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              week: "Week 3: Caching & Redis",
+              topics: [
+                {
+                  name: "Redis Deep Dive",
+                  subtopics: [
+                    "Redis data structures (Strings, Hashes, Lists, Sets, Sorted Sets)",
+                    "Caching strategies (Cache-aside, Write-through, Write-behind)",
+                    "Redis Pub/Sub",
+                    "Redis Streams",
+                    "Session management with Redis",
+                    "Distributed locking",
+                  ],
+                  project:
+                    "Real-time Chat App with Redis Pub/Sub + Caching Layer",
+                  resources: {
+                    english: [
+                      {
+                        name: "Redis University Free Course",
+                        url: "https://university.redis.com/",
+                        type: "course",
+                      },
+                      {
+                        name: "Redis Node.js Guide",
+                        url: "https://redis.io/docs/clients/nodejs/",
+                        type: "doc",
+                      },
+                    ],
+                    hindi: [
+                      {
+                        name: "Redis Hindi Tutorial",
+                        search: "redis nodejs complete tutorial hindi",
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              week: "Week 4: Message Queues & Kafka",
+              topics: [
+                {
+                  name: "Apache Kafka",
+                  subtopics: [
+                    "Kafka architecture (Brokers, Topics, Partitions)",
+                    "Producers & Consumers",
+                    "Consumer Groups",
+                    "Kafka with Node.js (kafkajs)",
+                    "Event-driven architecture",
+                    "Dead Letter Queues",
+                  ],
+                  project: "E-commerce Order Processing System with Kafka",
+                  resources: {
+                    english: [
+                      {
+                        name: "Kafka Official Docs",
+                        url: "https://kafka.apache.org/documentation/",
+                        type: "doc",
+                      },
+                      {
+                        name: "Kafka Node.js Tutorial",
+                        url: "https://www.youtube.com/watch?v=R873BlNVUB4",
+                        type: "video",
+                      },
+                    ],
+                    hindi: [
+                      {
+                        name: "Kafka Hindi Explained",
+                        search: "apache kafka nodejs hindi tutorial",
+                      },
+                    ],
+                  },
+                },
+                {
+                  name: "Background Jobs",
+                  subtopics: [
+                    "Bull Queue with Redis",
+                    "Job scheduling with node-cron",
+                    "Worker processes",
+                  ],
+                  project: "Email Notification System with Bull Queue",
+                  resources: {
+                    english: [
+                      {
+                        name: "Bull Queue Docs",
+                        url: "https://github.com/OptimalBits/bull",
+                        type: "doc",
+                      },
+                    ],
+                    hindi: [
+                      {
+                        name: "Background Jobs Hindi",
+                        search: "bull queue nodejs hindi",
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          ],
+        },
+        month2: {
+          title: "Month 2: Cloud & DevOps (January 2026)",
+          weeks: [
+            {
+              week: "Week 1: Linux Fundamentals",
+              topics: [
+                {
+                  name: "Linux Essentials",
+                  subtopics: [
+                    "File system & permissions",
+                    "Process management (ps, top, htop)",
+                    "Shell scripting basics",
+                    "SSH & remote access",
+                    "Package management (apt, yum)",
+                    "System logs & monitoring",
+                    "Cron jobs",
+                  ],
+                  project: "Automated Server Setup Script",
+                  resources: {
+                    english: [
+                      {
+                        name: "Linux Journey",
+                        url: "https://linuxjourney.com/",
+                        type: "course",
+                      },
+                      {
+                        name: "Linux Command Line Basics",
+                        url: "https://www.youtube.com/watch?v=ZtqBQ68cfJc",
+                        type: "video",
+                      },
+                    ],
+                    hindi: [
+                      {
+                        name: "Linux Hindi Complete",
+                        search: "linux complete course hindi",
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              week: "Week 2: Docker",
+              topics: [
+                {
+                  name: "Docker Mastery",
+                  subtopics: [
+                    "Dockerfile best practices",
+                    "Multi-stage builds",
+                    "Docker Compose",
+                    "Docker networking",
+                    "Volume management",
+                    "Docker security",
+                    "Image optimization",
+                  ],
+                  project:
+                    "Containerize Full Backend App with Multi-service Docker Compose",
+                  resources: {
+                    english: [
+                      {
+                        name: "Docker Official Docs",
+                        url: "https://docs.docker.com/",
+                        type: "doc",
+                      },
+                      {
+                        name: "Docker Tutorial",
+                        url: "https://www.youtube.com/watch?v=pTFZFxd4hOI",
+                        type: "video",
+                      },
+                    ],
+                    hindi: [
+                      {
+                        name: "Docker Hindi Tutorial",
+                        search: "docker complete tutorial hindi",
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              week: "Week 3: AWS/Cloud Basics",
+              topics: [
+                {
+                  name: "AWS Core Services",
+                  subtopics: [
+                    "EC2 (instances, security groups, key pairs)",
+                    "S3 (storage, bucket policies, CloudFront)",
+                    "RDS (PostgreSQL setup)",
+                    "IAM (users, roles, policies)",
+                    "VPC basics",
+                    "Route 53 (DNS)",
+                    "Load Balancers (ALB)",
+                  ],
+                  project: "Deploy Node.js App on EC2 with RDS + S3",
+                  resources: {
+                    english: [
+                      {
+                        name: "AWS Free Tier",
+                        url: "https://aws.amazon.com/free/",
+                        type: "doc",
+                      },
+                      {
+                        name: "AWS Tutorial for Beginners",
+                        url: "https://www.youtube.com/watch?v=k1RI5locZE4",
+                        type: "video",
+                      },
+                    ],
+                    hindi: [
+                      {
+                        name: "AWS Hindi Tutorial",
+                        search: "aws complete tutorial hindi beginners",
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              week: "Week 4: CI/CD & Kubernetes Basics",
+              topics: [
+                {
+                  name: "GitHub Actions CI/CD",
+                  subtopics: [
+                    "Workflow creation",
+                    "Automated testing",
+                    "Docker image building",
+                    "Deployment automation",
+                    "Environment variables & secrets",
+                  ],
+                  project: "Complete CI/CD Pipeline with Automated Deployment",
+                  resources: {
+                    english: [
+                      {
+                        name: "GitHub Actions Docs",
+                        url: "https://docs.github.com/en/actions",
+                        type: "doc",
+                      },
+                      {
+                        name: "CI/CD Tutorial",
+                        url: "https://www.youtube.com/watch?v=R8_veQiYBjI",
+                        type: "video",
+                      },
+                    ],
+                    hindi: [
+                      {
+                        name: "GitHub Actions Hindi",
+                        search: "github actions cicd hindi tutorial",
+                      },
+                    ],
+                  },
+                },
+                {
+                  name: "Kubernetes Intro",
+                  subtopics: [
+                    "Pods, Deployments, Services",
+                    "ConfigMaps & Secrets",
+                    "kubectl basics",
+                    "Minikube local setup",
+                  ],
+                  project: "Deploy App on Local Kubernetes Cluster",
+                  resources: {
+                    english: [
+                      {
+                        name: "Kubernetes Official Tutorial",
+                        url: "https://kubernetes.io/docs/tutorials/",
+                        type: "doc",
+                      },
+                      {
+                        name: "K8s in 100 seconds",
+                        url: "https://www.youtube.com/watch?v=PziYflu8cB8",
+                        type: "video",
+                      },
+                    ],
+                    hindi: [
+                      {
+                        name: "Kubernetes Hindi",
+                        search: "kubernetes tutorial hindi beginners",
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          ],
+        },
+        month3: {
+          title: "Month 3: Data Engineering & Portfolio (February-March 2026)",
+          weeks: [
+            {
+              week: "Week 1-2: Data Engineering Basics",
+              topics: [
+                {
+                  name: "ETL Pipelines",
+                  subtopics: [
+                    "Data extraction (APIs, databases, files)",
+                    "Data transformation (cleaning, validation)",
+                    "Data loading (batch & streaming)",
+                    "Apache Airflow basics",
+                    "Node.js ETL scripts",
+                  ],
+                  project: "ETL Pipeline: API → Transform → PostgreSQL + S3",
+                  resources: {
+                    english: [
+                      {
+                        name: "ETL Basics",
+                        url: "https://www.youtube.com/watch?v=DVvildbXrPU",
+                        type: "video",
+                      },
+                      {
+                        name: "Airflow Tutorial",
+                        url: "https://airflow.apache.org/docs/",
+                        type: "doc",
+                      },
+                    ],
+                    hindi: [
+                      {
+                        name: "Data Engineering Hindi",
+                        search: "data engineering etl pipeline hindi",
+                      },
+                    ],
+                  },
+                },
+                {
+                  name: "Data Warehousing",
+                  subtopics: [
+                    "Star schema & snowflake schema",
+                    "Data modeling",
+                    "SQL optimization for analytics",
+                    "Introduction to BigQuery/Snowflake",
+                  ],
+                  project: "Analytics Dashboard with Data Warehouse",
+                  resources: {
+                    english: [
+                      {
+                        name: "Data Warehouse Concepts",
+                        url: "https://www.youtube.com/watch?v=AHR_7jFCMeY",
+                        type: "video",
+                      },
+                    ],
+                    hindi: [
+                      {
+                        name: "Data Warehousing Hindi",
+                        search: "data warehouse concepts hindi",
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              week: "Week 3: Advanced Projects",
+              topics: [
+                {
+                  name: "Capstone Projects",
+                  subtopics: [
+                    "Microservices architecture project",
+                    "Real-time analytics dashboard",
+                    "Complete DevOps setup for production app",
+                  ],
+                  project:
+                    "Full-Stack Production App: Backend + Cloud + Monitoring",
+                  resources: {
+                    english: [
+                      {
+                        name: "Microservices Patterns",
+                        url: "https://microservices.io/patterns/",
+                        type: "doc",
+                      },
+                      {
+                        name: "System Design Primer",
+                        url: "https://github.com/donnemartin/system-design-primer",
+                        type: "doc",
+                      },
+                    ],
+                    hindi: [
+                      {
+                        name: "Microservices Hindi",
+                        search: "microservices nodejs hindi tutorial",
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              week: "Week 4: Interview Prep & Portfolio",
+              topics: [
+                {
+                  name: "Interview Preparation",
+                  subtopics: [
+                    "System design basics",
+                    "Backend architecture patterns",
+                    "Database scaling strategies",
+                    "Cloud architecture discussions",
+                    "Behavioral interview prep",
+                  ],
+                  project: "Portfolio Website + GitHub Profile Optimization",
+                  resources: {
+                    english: [
+                      {
+                        name: "Tech Interview Handbook",
+                        url: "https://www.techinterviewhandbook.org/",
+                        type: "doc",
+                      },
+                      {
+                        name: "Backend Interview Questions",
+                        url: "https://github.com/arialdomartini/Back-End-Developer-Interview-Questions",
+                        type: "doc",
+                      },
+                    ],
+                    hindi: [
+                      {
+                        name: "Interview Prep Hindi",
+                        search: "backend developer interview preparation hindi",
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          ],
+        },
+      };
+
+      let completedItems = JSON.parse(
+        localStorage.getItem("completedItems") || "{}"
+      );
+      let selectedMonth = "month1";
+
+      function toggleComplete(monthKey, weekIndex, topicIndex) {
+        const key = `${monthKey}-${weekIndex}-${topicIndex}`;
+        completedItems[key] = !completedItems[key];
+        localStorage.setItem("completedItems", JSON.stringify(completedItems));
+        renderContent();
+        renderMonthSelector();
+      }
+
+      function getProgress(monthKey) {
+        const month = roadmap[monthKey];
+        let total = 0;
+        let completed = 0;
+
+        month.weeks.forEach((week, wIndex) => {
+          week.topics.forEach((topic, tIndex) => {
+            total++;
+            if (completedItems[`${monthKey}-${wIndex}-${tIndex}`]) completed++;
+          });
+        });
+
+        return Math.round((completed / total) * 100);
+      }
+
+      function renderMonthSelector() {
+        const selector = document.getElementById("monthSelector");
+        selector.innerHTML = "";
+
+        Object.entries(roadmap).forEach(([key, month]) => {
+          const progress = getProgress(key);
+          const btn = document.createElement("button");
+          btn.className = `month-btn ${selectedMonth === key ? "active" : ""}`;
+          btn.onclick = () => {
+            selectedMonth = key;
+            renderMonthSelector();
+            renderContent();
+          };
+          btn.innerHTML = `
+                    <div>${month.title.split(":")[0]}</div>
+                    <div class="month-progress">Progress: ${progress}%</div>
+                `;
+          selector.appendChild(btn);
+        });
+      }
+
+      function renderContent() {
+        const titleEl = document.getElementById("contentTitle");
+        const contentEl = document.getElementById("contentArea");
+
+        const month = roadmap[selectedMonth];
+        titleEl.textContent = month.title;
+
+        contentEl.innerHTML = month.weeks
+          .map(
+            (week, weekIndex) => `
+                <div class="week-section">
+                    <h3 class="week-title">${week.week}</h3>
+                    ${week.topics
+                      .map((topic, topicIndex) => {
+                        const isCompleted =
+                          completedItems[
+                            `${selectedMonth}-${weekIndex}-${topicIndex}`
+                          ];
+                        return `
+                            <div class="topic-card">
+                                <div class="topic-header">
+                                    <button class="check-btn" onclick="toggleComplete('${selectedMonth}', ${weekIndex}, ${topicIndex})">
+                                        <svg class="check-icon ${
+                                          isCompleted
+                                            ? "completed"
+                                            : "incomplete"
+                                        }" viewBox="0 0 24 24">
+                                            ${
+                                              isCompleted
+                                                ? '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>'
+                                                : '<circle cx="12" cy="12" r="10"></circle>'
+                                            }
+                                        </svg>
+                                    </button>
+                                    <div class="topic-content">
+                                        <h4 class="topic-name">${
+                                          topic.name
+                                        }</h4>
+                                        
+                                        <div style="margin-bottom: 0.75rem;">
+                                            <p class="subtopics-label">Topics to Cover:</p>
+                                            <div class="subtopics-grid">
+                                                ${topic.subtopics
+                                                  .map(
+                                                    (sub) => `
+                                                    <div class="subtopic-item">
+                                                        <span style="color: #22d3ee;">⚡</span>
+                                                        <span>${sub}</span>
+                                                    </div>
+                                                `
+                                                  )
+                                                  .join("")}
+                                            </div>
+                                        </div>
+
+                                        <div class="project-box">
+                                            <span>🏆</span>
+                                            <span>Project: ${
+                                              topic.project
+                                            }</span>
+                                        </div>
+
+                                        <div class="resources-section">
+                                            <div class="resource-group">
+                                                <p class="resource-label english">
+                                                    📚 English Resources:
+                                                </p>
+                                                ${topic.resources.english
+                                                  .map(
+                                                    (res) => `
+                                                    <a href="${
+                                                      res.url
+                                                    }" target="_blank" class="resource-link">
+                                                        <span>${
+                                                          res.type === "video"
+                                                            ? "🎥"
+                                                            : res.type ===
+                                                              "course"
+                                                            ? "📖"
+                                                            : "🔗"
+                                                        }</span>
+                                                        <span>${res.name}</span>
+                                                    </a>
+                                                `
+                                                  )
+                                                  .join("")}
+                                            </div>
+
+                                            <div class="resource-group">
+                                                <p class="resource-label hindi">
+                                                    📚 Hindi Resources:
+                                                </p>
+                                                ${topic.resources.hindi
+                                                  .map(
+                                                    (res) => `
+                                                    <div class="resource-search">
+                                                        <span style="font-weight: 500;">${res.name}</span>
+                                                        <span style="color: #9ca3af; margin-left: 0.5rem;">
+                                                            (Search: "${res.search}")
+                                                        </span>
+                                                    </div>
+                                                `
+                                                  )
+                                                  .join("")}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                      })
+                      .join("")}
+                </div>
+            `
+          )
+          .join("");
+      }
+
+      function downloadPDF() {
+        alert(
+          "PDF generation coming soon! For now, bookmark this page or take screenshots of each section."
+        );
+      }
+
+      // Initialize
+      renderMonthSelector();
+      renderContent();
+    </script>
+  </body>
+</html>
+Attachments area
